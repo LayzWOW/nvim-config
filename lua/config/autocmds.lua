@@ -81,11 +81,13 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Use clang-format for gg=G in C/C++ so it matches :w formatting
+-- Use clang-format for gg=G in C/C++ so it matches :w formatting (when installed)
 vim.api.nvim_create_autocmd("FileType", {
   desc = "Use clang-format for equalprg in C/C++",
   pattern = { "c", "cpp" },
   callback = function()
-    vim.bo.equalprg = "clang-format --style='{BasedOnStyle: LLVM, IndentWidth: 4}'"
+    if vim.fn.executable("clang-format") == 1 then
+      vim.bo.equalprg = "clang-format --style='{BasedOnStyle: LLVM, IndentWidth: 4, AccessModifierOffset: 0}'"
+    end
   end,
 })

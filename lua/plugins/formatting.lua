@@ -22,13 +22,19 @@ return {
         go = { "goimports", "gofmt" },
         lua = { "stylua" },
       },
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_format = "fallback",
-      },
+      format_on_save = function(bufnr)
+        local ft = vim.bo[bufnr].filetype
+        if (ft == "c" or ft == "cpp") and vim.fn.executable("clang-format") == 0 then
+          return nil
+        end
+        return {
+          timeout_ms = 500,
+          lsp_format = "fallback",
+        }
+      end,
       formatters = {
         ["clang-format"] = {
-          prepend_args = { "--style={BasedOnStyle: LLVM, IndentWidth: 4}" },
+          prepend_args = { "--style={BasedOnStyle: LLVM, IndentWidth: 4, AccessModifierOffset: 0}" },
         },
         stylua = {
           prepend_args = { "--indent-type", "Spaces", "--indent-width", "4" },
