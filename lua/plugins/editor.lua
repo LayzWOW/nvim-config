@@ -4,6 +4,21 @@ return {
     "nvim-tree/nvim-tree.lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
+      on_attach = function(bufnr)
+        local api = require("nvim-tree.api")
+
+        -- Apply default mappings
+        api.config.mappings.default_on_attach(bufnr)
+
+        -- Open file/directory/executable with system default application
+        vim.keymap.set("n", "o", api.node.run.system, {
+          desc = "nvim-tree: System Open",
+          buffer = bufnr,
+          noremap = true,
+          silent = true,
+          nowait = true,
+        })
+      end,
       view = {
         width = 30,
         side = "left",
